@@ -38,3 +38,11 @@ func (b *Bridge) QueryRender(realmPath, renderPath string) (string, error) {
 	}
 	return res, nil
 }
+
+func (b *Bridge) QueryEval(realmPath, expr string) (string, error) {
+	res, _, err := b.Client.QEval(realmPath, expr)
+	if err != nil {
+		return "", fmt.Errorf("qeval %s %s: %w", realmPath, expr, err)
+	}
+	return res, nil
+}
