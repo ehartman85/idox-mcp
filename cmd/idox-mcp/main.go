@@ -43,6 +43,7 @@ func main() {
 	tools.RegisterRoomAndCredTools(server, bridge)
         tools.RegisterIdoxTools(server, bridge)
 	tools.RegisterDAOTools(server, bridge)
+	tools.RegisterSyncTools(server, bridge)
 
 	switch *transport {
 	case "stdio":
